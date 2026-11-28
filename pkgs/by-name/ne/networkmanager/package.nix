@@ -60,6 +60,7 @@
   docbook_xml_dtd_412,
   docbook_xml_dtd_42,
   docbook_xml_dtd_43,
+  docbook_xml_dtd_45,
   docbook_xsl,
   gtk-doc,
   libxslt,
@@ -198,6 +199,7 @@ stdenv.mkDerivation (finalAttrs: {
     docbook_xml_dtd_412
     docbook_xml_dtd_42
     docbook_xml_dtd_43
+    docbook_xml_dtd_45
     pythonForDocs
   ]
   ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
@@ -243,7 +245,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     # TODO: submit upstream
     substituteInPlace meson.build \
-      --replace "'vala', req" "'vala', native: false, req"
+      --replace-fail "'vala', req" "'vala', native: false, req"
   ''
   + lib.optionalString withSystemd ''
     substituteInPlace data/NetworkManager.service.in \
